@@ -28,6 +28,9 @@ jobs:
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
     continue-on-error: ${{ matrix.experimental == true }}
+    # Apple's libc++ has floating-point std::to_chars only from macOS 13.3 (src/solver/solver.hpp). Ignored by the Windows and Android jobs.
+    env:
+      MACOSX_DEPLOYMENT_TARGET: "13.3"
     strategy:
       fail-fast: false
       matrix:
