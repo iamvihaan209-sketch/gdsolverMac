@@ -28,9 +28,6 @@ jobs:
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
     continue-on-error: ${{ matrix.experimental == true }}
-    # Apple's libc++ has floating-point std::to_chars only from macOS 13.3 (src/solver/solver.hpp). Ignored by the Windows and Android jobs.
-    env:
-      MACOSX_DEPLOYMENT_TARGET: "13.3"
     strategy:
       fail-fast: false
       matrix:
@@ -61,7 +58,8 @@ jobs:
           target: ${{ matrix.target }}
           sdk: given
           bindings-ref: d14587bf6c08b9114b5605ec6a3c42cc16b02de6   # the upstream bindings commit the measured candidate was built with (2026-11-25)
-          configure-args: -DGDSOLVER_BUILD_DP=OFF
+          # CMAKE_OSX_DEPLOYMENT_TARGET: Apple's libc++ has floating-point std::to_chars only from macOS 13.3 (src/solver/solver.hpp). Ignored off macOS.
+          configure-args: -DGDSOLVER_BUILD_DP=OFF -DCMAKE_OSX_DEPLOYMENT_TARGET=13.3
 
   package:
     name: Package (Windows + Android in one .geode)
