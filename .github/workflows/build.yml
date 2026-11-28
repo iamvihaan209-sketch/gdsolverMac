@@ -27,6 +27,7 @@ jobs:
   build:
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
+    continue-on-error: ${{ matrix.experimental == true }}
     strategy:
       fail-fast: false
       matrix:
@@ -37,6 +38,12 @@ jobs:
           - name: Android64 (GD 2.2091, Geode 6)
             os: ubuntu-latest
             target: Android64
+          # Compile check only, on this branch until the macOS offsets are measured (gd_offsets.hpp).
+          # Not a release artifact: the package job needs the Windows and Android builds.
+          - name: macOS (GD 2.2091, Geode 6, compile check)
+            os: macos-latest
+            target: MacOS
+            experimental: true
 
     steps:
       - uses: actions/checkout@v7
