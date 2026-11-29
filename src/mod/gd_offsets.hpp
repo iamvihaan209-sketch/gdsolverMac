@@ -146,7 +146,13 @@ inline constexpr std::size_t kLayerShaderLayer = offsetof(GJBaseGameLayer, m_sha
 // read off the 2.209b decompilation (11-14). It is m_gameState.m_activatedObjectIDs in the 2.2091 bindings (gd_offsets_check.cpp holds it to that).
 // android64 (2.2091): state+0x2e8, not the Windows number -- GJGameState is 0x60 shorter before it there; the map's root is read by
 // GJBaseGameLayer::playerWasTouchingObject and playerTouchedTrigger at +0x498, and init / resetLevelVariables construct and clear it at +0x490.
+#if defined(GEODE_IS_MACOS)
+// macOS: no measured value. The map is m_gameState.m_activatedObjectIDs, which the bindings place for mac, so the compiler derives it;
+// gd_offsets_check.cpp already asserts this same identity for Windows and android64.
+inline constexpr std::size_t kLayerGateMap = GDOFF_STATE(m_activatedObjectIDs);
+#else
 inline constexpr std::size_t kLayerGateMap = GDOFF(0x4f0, 0x4f0, 0x490);
+#endif
 inline constexpr std::size_t kLayerRandomSeed = offsetof(GJBaseGameLayer, m_randomSeed);      // m_randomSeed
 inline constexpr std::size_t kLayerNonEffectObjects = offsetof(GJBaseGameLayer, m_nonEffectObjects);       // m_nonEffectObjects
 inline constexpr std::size_t kLayerCollisionBlockSections = offsetof(GJBaseGameLayer, m_collisionBlockSections); // m_collisionBlockSections
