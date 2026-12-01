@@ -123,7 +123,12 @@ inline constexpr std::size_t kGameState = offsetof(GJBaseGameLayer, m_gameState)
 // ---- GJBaseGameLayer (m_gameState is embedded at +0x1a8 on both) ----
 inline constexpr std::size_t kLayerCameraZoom = GDOFF_STATE(m_cameraZoom);        // m_gameState.m_cameraZoom
 inline constexpr std::size_t kLayerCameraOffsetY = GDOFF_STATE(m_cameraOffset) + offsetof(cocos2d::CCPoint, y);     // m_gameState.m_cameraOffset.y
+#if defined(GEODE_IS_MACOS)
+// macOS: no measured value. Derived from m_gameState.m_staticCameraActive.y; gd_offsets_check.cpp asserts this on Windows and android64.
+inline constexpr std::size_t kLayerUnkPoint17Y = kGameState + offsetof(GJGameState, m_staticCameraActive) + offsetof(CCPoint, y);
+#else
 inline constexpr std::size_t kLayerUnkPoint17Y = GDOFF(0x23c, 0x23c, 0x23c);       // m_gameState.m_staticCameraActive.y (the bindings' name for the point the band code reads)
+#endif
 inline constexpr std::size_t kLayerUnkBool1 = GDOFF_STATE(m_dualStaticCamera);          // m_gameState.m_unkBool1
 inline constexpr std::size_t kLayerFreeMode = GDOFF_STATE(m_isFreeMode);          // m_gameState.m_isFreeMode
 inline constexpr std::size_t kLayerCurrentChannel = GDOFF_STATE(m_currentChannel);    // m_gameState.m_currentChannel
@@ -157,7 +162,12 @@ inline constexpr std::size_t kLayerRandomSeed = offsetof(GJBaseGameLayer, m_rand
 inline constexpr std::size_t kLayerNonEffectObjects = offsetof(GJBaseGameLayer, m_nonEffectObjects);       // m_nonEffectObjects
 inline constexpr std::size_t kLayerCollisionBlockSections = offsetof(GJBaseGameLayer, m_collisionBlockSections); // m_collisionBlockSections
 inline constexpr std::size_t kLayerNonEffectObjectsSizes = offsetof(GJBaseGameLayer, m_nonEffectObjectsSizes);  // m_nonEffectObjectsSizes
+#if defined(GEODE_IS_MACOS)
+// macOS: no measured value. Derived from the bindings layout; gd_offsets_check.cpp asserts this on Windows and android64.
+inline constexpr std::size_t kLayerCollisionBlockSectionSizes = offsetof(GJBaseGameLayer, m_collisionBlockSectionSizes);
+#else
 inline constexpr std::size_t kLayerCollisionBlockSectionSizes = GDOFF(0x3670, GD209(0x37b0, 0x3770), 0x3510); // m_collisionBlockSectionSizes
+#endif
 inline constexpr std::size_t kLayerMaxGameplayY = offsetof(GJBaseGameLayer, m_maxGameplayY);    // m_maxGameplayY
 
 // ---- PlayerObject ----
@@ -178,7 +188,12 @@ inline constexpr std::size_t kPlayerRotationSpeed = offsetof(PlayerObject, m_rot
 // values follow m_rotationSpeed's shift and are checked against the dump's b728 column. The 2.2091 bindings call it m_isRotating (gd_offsets_check.cpp).
 // android64 (2.2091): runBallRotation raises it, stopRotation clears it, togglePlayerScale and updateRotation read it, and PlayerObject::
 // saveToCheckpoint / loadFromCheckpoint copy it.
+#if defined(GEODE_IS_MACOS)
+// macOS: no measured value. Derived from the 2.2091 bindings name m_isRotating; gd_offsets_check.cpp asserts this on Windows and android64.
+inline constexpr std::size_t kPlayerBallStake = offsetof(PlayerObject, m_isRotating);
+#else
 inline constexpr std::size_t kPlayerBallStake = GDOFF(0x728, 0x730, 0x6f8);
+#endif
 inline constexpr std::size_t kPlayerLastSpiderFlipTime = offsetof(PlayerObject, m_lastSpiderFlipTime); // m_lastSpiderFlipTime
 inline constexpr std::size_t kPlayerAccelerating = offsetof(PlayerObject, m_isAccelerating);       // m_isAccelerating
 inline constexpr std::size_t kPlayerCollidedBottomMaxY = offsetof(PlayerObject, m_collidedBottomMaxY); // m_collidedBottomMaxY
