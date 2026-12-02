@@ -10,6 +10,13 @@
 #include <cstdint>
 
 // (inside namespace gdoff, from gd_offsets.hpp)
+#if defined(GEODE_IS_MACOS) && defined(__aarch64__)
+// Mac arm64 (2.2091): the seed global. GameToolbox::fast_srand (m1 0x44d2a0 in the 2.2091 bindings) stores its argument with
+// adrp 0x100ad1000 + 0x9f0, and getfast_srand (m1 0x44d2ac) reads the same word; the generator is the 0x343fd / 0x269ec3 LCG.
+// Image offset 0x100ad19f0 - 0x100000000. Windows 2.209 is 0x90bf68 for the same global.
+inline constexpr std::uintptr_t kSeedTriggerRva = 0xad19f0;
+#else
 inline constexpr std::uintptr_t kSeedTriggerRva = GDOFF(0x6c2e90, GD209(0x906f68, 0x90bf68), 0x155aa88);
+#endif
 inline constexpr std::uintptr_t kSeedVarIndexRva = GDOFF(0x6c2ee0, GD209(0x906fd8, 0x90bfd8), 0x155c680);
 inline constexpr std::uintptr_t kSeedVarTableRva = GDOFF(0x6c2ef8, GD209(0x906ff0, 0x90bff0), 0x155d2c0);
