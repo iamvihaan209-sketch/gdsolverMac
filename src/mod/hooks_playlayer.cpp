@@ -233,6 +233,7 @@ class $modify(PlayLayer) {
                                                   gdoff::kSeedVarTableRva};
             auto* base = reinterpret_cast<unsigned char*>(geode::base::get());
             for (int k = 0; k < 3; ++k) {
+                if (!kSeedRva[k]) continue;   // unmeasured on this platform: never write to base+0
                 auto* p = reinterpret_cast<long long*>(base + kSeedRva[k]);
                 if (!saved) seeds[k] = *p;
                 else *p = seeds[k];

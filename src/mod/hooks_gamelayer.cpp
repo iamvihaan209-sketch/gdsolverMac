@@ -2692,8 +2692,8 @@ class $modify(GJBaseGameLayer) {
         {
             auto* base = reinterpret_cast<unsigned char*>(geode::base::get());
             r.seedTrig = *reinterpret_cast<long long*>(base + gdoff::kSeedTriggerRva);
-            r.seedVarIndex = *reinterpret_cast<long long*>(base + gdoff::kSeedVarIndexRva);
-            r.seedVarTable = *reinterpret_cast<long long*>(base + gdoff::kSeedVarTableRva);
+            r.seedVarIndex = gdoff::kSeedVarIndexRva ? *reinterpret_cast<long long*>(base + gdoff::kSeedVarIndexRva) : 0;
+            r.seedVarTable = gdoff::kSeedVarTableRva ? *reinterpret_cast<long long*>(base + gdoff::kSeedVarTableRva) : 0;
             r.seedKept = *reinterpret_cast<long long*>(reinterpret_cast<char*>(this)
                                                        + gdoff::kLayerRandomSeed);
         }
@@ -2752,8 +2752,8 @@ class $modify(GJBaseGameLayer) {
         {
             auto* base = reinterpret_cast<unsigned char*>(geode::base::get());
             *reinterpret_cast<long long*>(base + gdoff::kSeedTriggerRva) = r.seedTrig;
-            *reinterpret_cast<long long*>(base + gdoff::kSeedVarIndexRva) = r.seedVarIndex;
-            *reinterpret_cast<long long*>(base + gdoff::kSeedVarTableRva) = r.seedVarTable;
+            if (gdoff::kSeedVarIndexRva) *reinterpret_cast<long long*>(base + gdoff::kSeedVarIndexRva) = r.seedVarIndex;
+            if (gdoff::kSeedVarTableRva) *reinterpret_cast<long long*>(base + gdoff::kSeedVarTableRva) = r.seedVarTable;
             *reinterpret_cast<long long*>(reinterpret_cast<char*>(this) + gdoff::kLayerRandomSeed) =
                 r.seedKept;
         }

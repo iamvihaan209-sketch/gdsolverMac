@@ -2183,10 +2183,12 @@ inline void rngFixAfterReset(void* layer) {
 inline void rngFixApply() {
     if (!botDriving() || !(g_rngFix || g_rngSeedSet)) return;
     auto* base = reinterpret_cast<unsigned char*>(geode::base::get());
-    *reinterpret_cast<long long*>(base + gdoff::kSeedVarIndexRva) =
-        g_rngSeedSet ? g_rngSeedEE0 : kRngFixEE0;
-    *reinterpret_cast<long long*>(base + gdoff::kSeedVarTableRva) =
-        g_rngSeedSet ? g_rngSeedEF8 : kRngFixEF8;
+    if (gdoff::kSeedVarIndexRva)
+        *reinterpret_cast<long long*>(base + gdoff::kSeedVarIndexRva) =
+            g_rngSeedSet ? g_rngSeedEE0 : kRngFixEE0;
+    if (gdoff::kSeedVarTableRva)
+        *reinterpret_cast<long long*>(base + gdoff::kSeedVarTableRva) =
+            g_rngSeedSet ? g_rngSeedEF8 : kRngFixEF8;
 }
 // cfg `attemptone` (off; 1 = on): while the mod drives, every attempt is the level's first.
 // A level can read how many attempts have been made -- an Item Compare or Item Edit with an item

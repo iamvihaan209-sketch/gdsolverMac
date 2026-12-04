@@ -18,5 +18,14 @@ inline constexpr std::uintptr_t kSeedTriggerRva = 0xad19f0;
 #else
 inline constexpr std::uintptr_t kSeedTriggerRva = GDOFF(0x6c2e90, GD209(0x906f68, 0x90bf68), 0x155aa88);
 #endif
+#if defined(GEODE_IS_MACOS) && defined(__aarch64__)
+// Not measured on macOS yet: 0 means skipped everywhere it is read or written (never write to base+0).
+inline constexpr std::uintptr_t kSeedVarIndexRva = 0;
+#else
 inline constexpr std::uintptr_t kSeedVarIndexRva = GDOFF(0x6c2ee0, GD209(0x906fd8, 0x90bfd8), 0x155c680);
+#endif
+#if defined(GEODE_IS_MACOS) && defined(__aarch64__)
+inline constexpr std::uintptr_t kSeedVarTableRva = 0;
+#else
 inline constexpr std::uintptr_t kSeedVarTableRva = GDOFF(0x6c2ef8, GD209(0x906ff0, 0x90bff0), 0x155d2c0);
+#endif
