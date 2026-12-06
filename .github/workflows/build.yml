@@ -41,7 +41,7 @@ jobs:
           # Compile check only, on this branch until the macOS offsets are measured (gd_offsets.hpp).
           # Not a release artifact: the package job needs the Windows and Android builds.
           - name: macOS (GD 2.2091, Geode 6, compile check)
-            os: macos-14
+            os: macos-15-intel
             target: MacOS
             experimental: true
 
