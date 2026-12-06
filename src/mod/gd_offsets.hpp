@@ -125,7 +125,7 @@ inline constexpr std::size_t kLayerCameraZoom = GDOFF_STATE(m_cameraZoom);      
 inline constexpr std::size_t kLayerCameraOffsetY = GDOFF_STATE(m_cameraOffset) + offsetof(cocos2d::CCPoint, y);     // m_gameState.m_cameraOffset.y
 #if defined(GEODE_IS_MACOS)
 // macOS: no measured value. Derived from m_gameState.m_staticCameraActive.y; gd_offsets_check.cpp asserts this on Windows and android64.
-inline constexpr std::size_t kLayerUnkPoint17Y = kGameState + offsetof(GJGameState, m_staticCameraActive) + offsetof(CCPoint, y);
+inline constexpr std::size_t kLayerUnkPoint17Y = kGameState + offsetof(GJGameState, m_staticCameraActive) + offsetof(cocos2d::CCPoint, y);
 #else
 inline constexpr std::size_t kLayerUnkPoint17Y = GDOFF(0x23c, 0x23c, 0x23c);       // m_gameState.m_staticCameraActive.y (the bindings' name for the point the band code reads)
 #endif
